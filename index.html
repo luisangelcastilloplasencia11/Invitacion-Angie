@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis XV Años · Angie Daniel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bloqueado">
+
+<!-- SOBRE -->
+<div id="sobre-overlay">
+  <p class="sobre-nombre">Angie Daniela</p>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir el sobre">
+    <div class="letter"><span>Mis XV Años</span></div>
+    <div class="pocket"></div>
+    <div class="flap"></div>
+    <div class="seal">XV</div>
+  </div>
+  <p class="sobre-hint">Toca el sello para abrir tu invitación</p>
+</div>
+
+<!-- Pétalos -->
+<div id="petalos" aria-hidden="true"></div>
+
+<!-- Música -->
+<button id="musica" aria-label="Música" disabled>♪</button>
+<audio id="audio" loop preload="metadata" src="audio/cancion.mp3"></audio>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><img src="img/portada.jpg" alt="" onerror="this.remove()"></div>
+  <div class="hero-txt">
+    <p class="peq">Te invito a celebrar mis</p>
+    <h1 class="script">XV Años</h1>
+    <h2 class="nombre">Angie Daniela</h2>
+    <p class="apellido">Castillo Plasencia</p>
+    <div class="scroll-ind"><span></span></div>
+  </div>
+</section>
+
+<!-- FRASE -->
+<section class="sec claro">
+  <div class="flor f1"></div>
+  <p class="frase rev">“Hoy cierro un capítulo lleno de sueños<br>y abro otro lleno de esperanza.<br>Quiero compartirlo contigo.”</p>
+  <div class="divisor rev"><i></i><b>♡</b><i></i></div>
+  <p class="cita rev">Cada paso, cada risa y cada abrazo me trajeron hasta aquí. Gracias por ser parte de mi historia.</p>
+</section>
+
+<!-- GALERÍA -->
+<section class="sec rosa">
+  <h3 class="titulo blanco rev">Mi historia</h3>
+  <div class="galeria">
+    <figure class="foto rev izq"><img src="img/Daniel.jpeg" alt="" onerror="this.remove()"></figure>
+    <figure class="foto rev centro"><img src="img/Foto2.jpeg" alt="" onerror="this.remove()"></figure>
+    <figure class="foto rev der"><img src="img/Foto3.jpeg" alt="" onerror="this.remove()"></figure>
+  </div>
+  <p class="cita blanco rev">“Los sueños no tienen edad, pero los quince son el mejor momento para empezar a vivirlos.”</p>
+</section>
+
+<!-- CUENTA REGRESIVA -->
+<section class="sec cuenta">
+  <div class="hero-bg"><img src="img/foto4.jpg" alt="" onerror="this.remove()"></div>
+  <div class="caja rev">
+    <p class="fecha" id="fecha-txt"></p>
+    <p class="script mini">Solo faltan:</p>
+    <div class="reloj">
+      <div><b id="d">0</b><small>Días</small></div><span>:</span>
+      <div><b id="h">00</b><small>Horas</small></div><span>:</span>
+      <div><b id="m">00</b><small>Min</small></div><span>:</span>
+      <div><b id="s">00</b><small>Seg</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILIA -->
+<section class="sec claro">
+  <div class="flor f2"></div>
+  <h3 class="titulo rev">Mi familia</h3>
+  <div class="divisor rev"><i></i><b>♡</b><i></i></div>
+
+  <h4 class="script rev">Mis padres</h4>
+  <p class="nom rev">Nury Estelita Plasencia Plasencia</p>
+  <p class="nom rev">Oyer Javier Castillo Morales</p>
+
+  <h4 class="script rev">Mis padrinos</h4>
+  <p class="nom rev">Yanin Haydee Barbaran Leon</p>
+  <p class="nom rev">Wilmar Gilberto Saldaña Plasencia</p>
+
+  <p class="cita rev">“Gracias por guiarme, cuidarme y creer en mí desde el primer día.”</p>
+</section>
+
+<!-- LUGAR -->
+<section class="sec rosa-claro">
+  <h3 class="titulo rev">Mi celebración</h3>
+  <div class="tarjeta rev">
+    <div class="icono">✦</div>
+    <h4 class="script">Fiesta de XV</h4>
+    <p class="lugar">Local El Muñeca</p>
+    <p class="dir"> (completar dirección)</p>
+    <p class="hora-l">Hora</p>
+    <p class="hora">7:00 PM</p>
+    <a class="btn" id="btn-mapa" target="_blank" rel="noopener" href="https://maps.app.goo.gl/fgVxHQLVfe8CUY7VA">Ver ubicación</a>
+  </div>
+</section>
+
+<!-- VESTIMENTA -->
+<section class="sec rosa">
+  <div class="tarjeta rev">
+    <h3 class="titulo">Dress code</h3>
+    <h4 class="script">Elegante</h4>
+    <p class="nom">Caballeros: traje con zapatos de vestir</p>
+    <p class="nom">Damas: vestido largo o cocktail</p>
+    <p class="aviso">Se sugiere evitar el blanco y el rosa salmón, colores reservados para la quinceañera.</p>
+    <div class="paleta"><span style="background:#fff"></span><span style="background:#F29C88"></span></div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="sec claro">
+  <div class="flor f1"></div>
+  <h3 class="titulo rev">¿Me acompañas?</h3>
+  <p class="cita rev">Tu presencia es mi mejor regalo. Confirma tu asistencia para reservar tu lugar.</p>
+  <a class="btn rev" id="btn-wsp" target="_blank" rel="noopener" href="#">Confirmar por WhatsApp</a>
+  <p class="script final rev">Angie Daniela</p>
+  <p class="peq rev">Te espero para hacer de esta noche un recuerdo inolvidable</p>
+</section>
+
+</main>
+<script src="js/script.js" defer></script>
+</body>
+</html>
