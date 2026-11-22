@@ -1,7 +1,7 @@
 /* ====== CONFIGURA AQUÍ ====== */
-const FECHA_EVENTO = new Date('2026-12-12T19:00:00'); // año-mes-díaTHH:MM:SS
-const WHATSAPP = '51999999999';                         // número con código de país
-const MENSAJE = 'Hola, confirmo mi asistencia a los XV años de Angie Daniel 💖. Nombre: ';
+const FECHA_EVENTO = new Date('2026-12-26T19:00:00'); // año-mes-díaTHH:MM:SS
+const WHATSAPP = '982758776';                         // número con código de país
+const MENSAJE = 'Hola, confirmo mi asistencia a los XV años de Angie Daniela 💖. Nombre: ';
 /* ============================ */
 
 const $ = id => document.getElementById(id);
