@@ -37,7 +37,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .env-wrap{position:relative;perspective:900px;animation:aparece 1.4s var(--ease) .2s both}
 .envelope{position:relative;width:min(84vw,360px);aspect-ratio:3/2;background:var(--salmon);cursor:pointer;
   box-shadow:0 25px 50px -15px rgba(217,112,95,.55);border-radius:4px;animation:flota 4s ease-in-out infinite;
-  transform-style:preserve-3d;transition:box-shadow 1s}
+  transform-style:preserve-3d;transition:box-shadow .9s ease 2.4s,background-color .9s ease 2.4s}
 @keyframes flota{50%{transform:translateY(-8px)}}
 .envelope:focus-visible{outline:2px solid var(--oro);outline-offset:6px}
 .flap{position:absolute;top:0;left:0;width:100%;height:58%;background:linear-gradient(#e98874,#f4ab98);clip-path:polygon(0 0,100% 0,50% 100%);
@@ -56,7 +56,12 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .seal::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--oro);opacity:.6;animation:onda 2.2s ease-out infinite}
 @keyframes latido{50%{scale:1.07}}
 @keyframes onda{from{transform:scale(.8);opacity:.7}to{transform:scale(1.5);opacity:0}}
-.envelope.abierto{animation-play-state:paused;box-shadow:0 40px 70px -20px rgba(217,112,95,.6)}
+/* posición final de la carta: centrada y más grande (ajusta aquí) */
+.letter{--fin-y:-10%;--fin-s:1.5}
+@media(max-width:520px){.letter{--fin-y:-10%;--fin-s:1.22}}
+.envelope.abierto{animation-play-state:paused;box-shadow:0 0 0 0 transparent;background-color:transparent}
+.envelope.abierto .pocket,.envelope.abierto .flap{animation:desvanece .9s ease 2.4s forwards}
+@keyframes desvanece{to{opacity:0}}
 .envelope.abierto .seal{animation:none;opacity:0;scale:1.5}
 .envelope.abierto .flap{transform:rotateX(180deg);z-index:1}
 /* La carta sale en 3 etapas:
@@ -68,7 +73,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
   0%   {transform:translateY(0) rotate(0) scale(1);z-index:2;box-shadow:0 2px 6px -4px rgba(90,46,42,.2);animation-timing-function:cubic-bezier(.4,0,.25,1)}
   55%  {transform:translateY(-124%) rotate(-1.5deg) scale(1);z-index:2;box-shadow:0 10px 24px -10px rgba(90,46,42,.35)}
   56%  {transform:translateY(-124%) rotate(-1.5deg) scale(1);z-index:6;animation-timing-function:cubic-bezier(.3,.1,.2,1)}
-  100% {transform:translateY(-78%) rotate(0) scale(1.18);z-index:6;box-shadow:0 30px 50px -18px rgba(90,46,42,.45)}
+  100% {transform:translateY(var(--fin-y)) rotate(0) scale(var(--fin-s));z-index:6;box-shadow:0 30px 50px -18px rgba(90,46,42,.45)}
 }
 
 /* chispas */
@@ -238,8 +243,19 @@ body.entrado .hero-txt>*:nth-child(5){animation-delay:1.3s}
 .btn.rev{transition:opacity 1.2s ease,filter 1.2s ease,transform .3s,box-shadow .3s}
 
 @media(max-width:520px){body{font-size:17px}.flor{width:min(52vw,200px)}}
+/* ===== SOLO MÓVIL: flores más pequeñas, hacia las esquinas y más tenues para no tapar el texto ===== */
+@media(max-width:520px){
+  .sec:not(.cuenta){padding-top:7.5rem;padding-bottom:7.5rem}
+  .flor{width:min(34vw,128px)}
+  .f1{translate:-16% -14%}
+  .f2{translate:16% -14%}
+  .f3{translate:-16% 14%}
+  .f4{translate:16% 14%}
+  .sec.en-vista .flor{opacity:.4}
+  .rosa.en-vista .flor{opacity:.3}
+}
 @media(prefers-reduced-motion:reduce){
-  .envelope.abierto .letter{transform:translateY(-78%) scale(1.18);z-index:6}
+  .envelope.abierto .letter{transform:translateY(var(--fin-y)) scale(var(--fin-s));z-index:6}
   .envelope.abierto .flap{transition:none}
   *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
   .rev,.hero-txt>*{opacity:1;transform:none;filter:none}
