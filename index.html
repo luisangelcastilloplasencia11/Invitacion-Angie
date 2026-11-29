@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mis XV Años · Angie Daniela</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -10,20 +10,75 @@
 </head>
 <body class="bloqueado">
 
+<!-- Ornamento floral reutilizable (línea fina dorada) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="hoja" d="M0 0C6-9 20-9 28 0C20 9 6 9 0 0Z"/>
+    <g id="blos">
+      <g style="fill:var(--salmon);fill-opacity:.35;stroke:currentColor;stroke-width:.8">
+        <ellipse cx="0" cy="-9" rx="5" ry="9"/>
+        <ellipse cx="0" cy="-9" rx="5" ry="9" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-9" rx="5" ry="9" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-9" rx="5" ry="9" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-9" rx="5" ry="9" transform="rotate(288)"/>
+      </g>
+      <circle r="2.4" fill="currentColor"/>
+    </g>
+    <symbol id="orn" viewBox="0 0 220 220">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+        <path d="M-5 8C60 14 120 50 160 120S200 190 215 215"/>
+        <path d="M-5 52C40 57 80 85 105 135"/>
+        <path d="M32 -5C47 40 80 70 130 85"/>
+      </g>
+      <g fill="currentColor" fill-opacity=".45">
+        <use href="#hoja" transform="translate(40 20) rotate(28)"/>
+        <use href="#hoja" transform="translate(78 32) rotate(-35) scale(.8)"/>
+        <use href="#hoja" transform="translate(100 52) rotate(38)"/>
+        <use href="#hoja" transform="translate(132 88) rotate(60) scale(.9)"/>
+        <use href="#hoja" transform="translate(142 100) rotate(-20) scale(.8)"/>
+        <use href="#hoja" transform="translate(30 64) rotate(40) scale(.8)"/>
+        <use href="#hoja" transform="translate(70 90) rotate(60) scale(.8)"/>
+        <use href="#hoja" transform="translate(180 160) rotate(70)"/>
+      </g>
+      <use href="#blos" transform="translate(160 120) scale(1.25)"/>
+      <use href="#blos" transform="translate(105 135) scale(.85)"/>
+      <use href="#blos" transform="translate(130 85) scale(.95) rotate(20)"/>
+      <use href="#blos" transform="translate(75 55) scale(.6) rotate(10)"/>
+      <circle cx="195" cy="185" r="2" fill="currentColor"/>
+      <circle cx="120" cy="30" r="1.6" fill="currentColor"/>
+      <circle cx="60" cy="110" r="1.6" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
 <!-- SOBRE -->
 <div id="sobre-overlay">
-  <p class="sobre-nombre">Angie Daniela</p>
-  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir el sobre">
-    <div class="letter"><span>Mis XV Años</span></div>
-    <div class="pocket"></div>
-    <div class="flap"></div>
-    <div class="seal">XV</div>
+  <div class="sobre-brillo" aria-hidden="true"></div>
+  <div class="sobre-escena">
+    <p class="sobre-nombre">Angie Daniela</p>
+    <div class="env-wrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir el sobre">
+        <div class="letter"><span class="l-top">Mis</span><span class="l-main">XV Años</span><span class="l-sub">Angie Daniela</span></div>
+        <div class="pocket"></div>
+        <div class="flap"></div>
+        <div class="seal"><b>XV</b></div>
+      </div>
+      <div class="chispas" id="chispas" aria-hidden="true"></div>
+    </div>
+    <p class="sobre-hint">Toca el sello para abrir tu invitación</p>
   </div>
-  <p class="sobre-hint">Toca el sello para abrir tu invitación</p>
 </div>
 
 <!-- Pétalos -->
 <div id="petalos" aria-hidden="true"></div>
+
+<!-- Visor de fotos -->
+<div id="visor" aria-hidden="true" role="dialog" aria-label="Galería de fotos">
+  <button class="v-cerrar" aria-label="Cerrar">×</button>
+  <button class="v-nav v-prev" aria-label="Anterior">‹</button>
+  <figure class="v-fig"><img alt=""><figcaption></figcaption></figure>
+  <button class="v-nav v-next" aria-label="Siguiente">›</button>
+</div>
 
 <!-- Música -->
 <button id="musica" aria-label="Música" disabled>♪</button>
@@ -46,19 +101,19 @@
 <!-- FRASE -->
 <section class="sec claro">
   <div class="flor f1"></div>
+  <div class="flor f4"></div>
   <p class="frase rev">“Hoy cierro un capítulo lleno de sueños<br>y abro otro lleno de esperanza.<br>Quiero compartirlo contigo.”</p>
   <div class="divisor rev"><i></i><b>♡</b><i></i></div>
   <p class="cita rev">Cada paso, cada risa y cada abrazo me trajeron hasta aquí. Gracias por ser parte de mi historia.</p>
 </section>
 
-<!-- GALERÍA -->
-<section class="sec rosa">
+<!-- GALERÍA (se genera con js/script.js → lista FOTOS) -->
+<section class="sec rosa historia">
+  <div class="flor f2"></div>
+  <div class="flor f3"></div>
   <h3 class="titulo blanco rev">Mi historia</h3>
-  <div class="galeria">
-    <figure class="foto rev izq"><img src="img/Daniel.jpeg" alt="" onerror="this.remove()"></figure>
-    <figure class="foto rev centro"><img src="img/Foto2.jpeg" alt="" onerror="this.remove()"></figure>
-    <figure class="foto rev der"><img src="img/Foto3.jpeg" alt="" onerror="this.remove()"></figure>
-  </div>
+  <p class="sub-hist rev">De pequeña a quinceañera</p>
+  <div class="galeria" id="galeria"></div>
   <p class="cita blanco rev">“Los sueños no tienen edad, pero los quince son el mejor momento para empezar a vivirlos.”</p>
 </section>
 
@@ -80,6 +135,7 @@
 <!-- FAMILIA -->
 <section class="sec claro">
   <div class="flor f2"></div>
+  <div class="flor f3"></div>
   <h3 class="titulo rev">Mi familia</h3>
   <div class="divisor rev"><i></i><b>♡</b><i></i></div>
 
@@ -96,6 +152,8 @@
 
 <!-- LUGAR -->
 <section class="sec rosa-claro">
+  <div class="flor f1"></div>
+  <div class="flor f4"></div>
   <h3 class="titulo rev">Mi celebración</h3>
   <div class="tarjeta rev">
     <div class="icono">✦</div>
@@ -110,6 +168,8 @@
 
 <!-- VESTIMENTA -->
 <section class="sec rosa">
+  <div class="flor f2"></div>
+  <div class="flor f3"></div>
   <div class="tarjeta rev">
     <h3 class="titulo">Dress code</h3>
     <h4 class="script">Elegante</h4>
@@ -123,6 +183,7 @@
 <!-- RSVP -->
 <section class="sec claro">
   <div class="flor f1"></div>
+  <div class="flor f4"></div>
   <h3 class="titulo rev">¿Me acompañas?</h3>
   <p class="cita rev">Tu presencia es mi mejor regalo. Confirma tu asistencia para reservar tu lugar.</p>
   <a class="btn rev" id="btn-wsp" target="_blank" rel="noopener" href="#">Confirmar por WhatsApp</a>
