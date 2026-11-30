@@ -5,15 +5,15 @@ const FECHA_EVENTO = new Date('2026-12-26T19:00:00'); // año-mes-díaTHH:MM:SS
 // Fotos de "Mi historia": de pequeña a hoy (puedes poner 6 o 9, o las que quieras).
 // Si una foto no existe, se muestra un marco con un corazón.
 const FOTOS = [
-  { src: 'img/Foto1.jpeg',  txt: 'Mis primeros días' },
-  { src: 'img/Foto2.jpeg',   txt: 'Mi primer añito' },
-  { src: 'img/Foto3.jpeg',   txt: 'Mis primeros pasos' },
-  { src: 'img/Foto5.jpeg',   txt: 'Travesuras' },
-  { src: 'img/Foto6.jpeg',   txt: 'Mi infancia' },
-  { src: 'img/Foto7.jpeg',   txt: 'Creciendo' },
-  { src: 'img/Foto8.jpeg',   txt: 'Mis 12 años' },
-  { src: 'img/Foto9.jpeg',   txt: 'Sueños y risas' },
-  { src: 'img/Foto10.jpeg',  txt: 'Hoy, mis 15' }
+  { src: 'img/Foto1.jpeg',  txt: 'Mi llegada, el primer capítulo' },
+  { src: 'img/Foto2.jpeg',   txt: 'Mi primera sonrisa' },
+  { src: 'img/Foto3.jpeg',   txt: 'Mirando el mundo con ojos curiosos' },
+  { src: 'img/Foto4.jpeg',   txt: 'Pequeña y coqueta' },
+  { src: 'img/Foto5.jpeg',   txt: 'Mi imaginación no tenía límites' },
+  { src: 'img/Foto6.jpeg',   txt: 'Lista para cada nuevo día' },
+  { src: 'img/Foto7.jpeg',   txt: 'Aventuras y atardeceres' },
+  { src: 'img/Foto8.jpeg',  txt: 'Soñando en grande' },
+  { src: 'img/Foto9.jpeg',  txt: 'Ya casi quinceañera' }
 ];
 /* ============================ */
 
