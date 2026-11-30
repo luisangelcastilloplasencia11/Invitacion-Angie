@@ -1,12 +1,11 @@
 /* ====== CONFIGURA AQUÍ ====== */
 const FECHA_EVENTO = new Date('2026-12-26T19:00:00'); // año-mes-díaTHH:MM:SS
-const WHATSAPP = '982758776';                         // número con código de país
-const MENSAJE = 'Hola, confirmo mi asistencia a los XV años de Angie Daniela 💖. Nombre: ';
+
 
 // Fotos de "Mi historia": de pequeña a hoy (puedes poner 6 o 9, o las que quieras).
 // Si una foto no existe, se muestra un marco con un corazón.
 const FOTOS = [
-  { src: 'img/Daniel.jpeg',  txt: 'Mis primeros días' },
+  { src: 'img/Foto1.jpeg',  txt: 'Mis primeros días' },
   { src: 'img/Foto2.jpeg',   txt: 'Mi primer añito' },
   { src: 'img/Foto3.jpeg',   txt: 'Mis primeros pasos' },
   { src: 'img/Foto5.jpeg',   txt: 'Travesuras' },
@@ -22,7 +21,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 $('fecha-txt').textContent = FECHA_EVENTO.toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'2-digit'}).replace(/\//g,' . ');
-$('btn-wsp').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE)}`;
+$('btn-wsp').href = `https://docs.google.com/forms/d/e/1FAIpQLSfo4kXDSa1ZpSli-zpXXvqPy1USB5WiHKL_ThcjYeehlaetkg/viewform?usp=dialog`;
 
 // Ornamentos florales (SVG reutilizable definido en index.html)
 document.querySelectorAll('.flor').forEach(f=>{
