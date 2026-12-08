@@ -364,5 +364,3 @@ body.entrado .recorte{animation:surge 1.4s ease 2.2s forwards}
 .btn-claro{display:inline-block;color:#fff;text-decoration:none;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
   padding:.85rem 1.6rem;border:1px solid rgba(255,255,255,.75);border-radius:40px;transition:background .3s,color .3s}
 .btn-claro:hover,.btn-claro:focus-visible{background:#fff;color:var(--coral)}
-
-.
