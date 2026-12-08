@@ -86,14 +86,30 @@
 
 <main>
 
-<!-- HERO -->
+<!-- HERO REDISEÑADO: reemplaza TODA la <section class="hero"> actual por esto -->
 <section class="hero">
-  <div class="hero-bg"><img src="img/portada.jpg" alt="" onerror="this.remove()"></div>
+  <div class="hero-bg"></div>
+  <div class="flor f1"></div><div class="flor f2"></div>
+  <div class="flor f3"></div><div class="flor f4"></div>
+  <div class="destellos" id="destellos" aria-hidden="true"></div>
+
   <div class="hero-txt">
     <p class="peq">Te invito a celebrar mis</p>
     <h1 class="script">XV Años</h1>
+
+    <div class="arco-wrap">
+      <div class="halo"></div>
+      <div class="arco">
+        <!-- foto vertical de Angie (con fondo) -->
+        <!--<img src="img/Portada.png" alt="Angie Daniela" onerror="this.remove()">-->
+      </div>
+      <!-- OPCIONAL: PNG recortado (sin fondo) de una quinceañera; sale por delante del arco -->
+      <img class="recorte" src="img/Portada.png" alt="" onerror="this.remove()">
+    </div>
+
     <h2 class="nombre">Angie Daniela</h2>
     <p class="apellido">Castillo Plasencia</p>
+    <p class="hero-fecha" id="hero-fecha"></p>
     <div class="scroll-ind"><span></span></div>
   </div>
 </section>
@@ -118,16 +134,30 @@
 </section>
 
 <!-- CUENTA REGRESIVA -->
+<!-- CONTADOR REDISEÑADO: reemplaza TODA la <section class="sec cuenta"> actual por esto -->
 <section class="sec cuenta">
   <div class="hero-bg"><img src="img/foto4.jpg" alt="" onerror="this.remove()"></div>
+  <div class="flor f1"></div><div class="flor f4"></div>
+
   <div class="caja rev">
-    <p class="fecha" id="fecha-txt"></p>
-    <p class="script mini">Solo faltan:</p>
-    <div class="reloj">
-      <div><b id="d">0</b><small>Días</small></div><span>:</span>
-      <div><b id="h">00</b><small>Horas</small></div><span>:</span>
-      <div><b id="m">00</b><small>Min</small></div><span>:</span>
-      <div><b id="s">00</b><small>Seg</small></div>
+    <span class="esq e1"></span><span class="esq e2"></span><span class="esq e3"></span><span class="esq e4"></span>
+
+    <p class="peq">Falta poco para</p>
+    <p class="script c-titulo">mi gran noche</p>
+
+    <div class="c-fecha">
+      <span id="c-sem">sábado</span>
+      <b id="c-dia">26</b>
+      <span id="c-mes">diciembre</span>
+    </div>
+    <p class="c-sub"><span id="c-ano">2026</span> &nbsp;✦&nbsp; <span id="c-hora">7:30 PM</span></p>
+    <p class="sr" id="fecha-txt"></p>
+
+    <div class="tiempo">
+      <div class="un"><div class="aro"><svg viewBox="0 0 100 100"><circle class="pista" cx="50" cy="50" r="46"/><circle class="prog" id="r-d" cx="50" cy="50" r="46"/></svg><b id="d">0</b></div><small>Días</small></div>
+      <div class="un"><div class="aro"><svg viewBox="0 0 100 100"><circle class="pista" cx="50" cy="50" r="46"/><circle class="prog" id="r-h" cx="50" cy="50" r="46"/></svg><b id="h">00</b></div><small>Horas</small></div>
+      <div class="un"><div class="aro"><svg viewBox="0 0 100 100"><circle class="pista" cx="50" cy="50" r="46"/><circle class="prog" id="r-m" cx="50" cy="50" r="46"/></svg><b id="m">00</b></div><small>Min</small></div>
+      <div class="un"><div class="aro s"><svg viewBox="0 0 100 100"><circle class="pista" cx="50" cy="50" r="46"/><circle class="prog" id="r-s" cx="50" cy="50" r="46"/></svg><b id="s">00</b></div><small>Seg</small></div>
     </div>
   </div>
 </section>
@@ -161,7 +191,7 @@
     <p class="lugar">Jr Cajamarca Cuadra 2</p>
     <p class="dir"> Contumazá</p>
     <p class="hora-l">Hora</p>
-    <p class="hora">7:00 PM</p>
+    <p class="hora">7:30 PM</p>
     <a class="btn" id="btn-mapa" target="_blank" rel="noopener" href="https://maps.app.goo.gl/fgVxHQLVfe8CUY7VA">Ver ubicación</a>
   </div>
 </section>

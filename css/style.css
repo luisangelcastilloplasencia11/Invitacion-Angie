@@ -267,3 +267,102 @@ body.entrado .hero-txt>*:nth-child(5){animation-delay:1.3s}
   .flor{opacity:.5}
   .divisor i{transform:none}
 }
+
+/* ===== HERO REDISEÑADO: pega esto AL FINAL de css/style.css ===== */
+.hero{min-height:100svh;padding:2.5rem 0 3rem}
+.hero .hero-bg{background:radial-gradient(circle at 50% 38%,#f8bfae 0%,#ec9a87 45%,#d9705f 100%)}
+.hero::after{background:radial-gradient(circle at 50% 40%,transparent 45%,rgba(90,46,42,.28) 100%)}
+.hero-txt{display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(3.4rem,13vw,5.4rem);margin-top:.2rem}
+.hero .nombre{font-size:clamp(1.5rem,6.4vw,2.6rem);letter-spacing:.2em;margin-top:0;padding-bottom:1rem}
+.hero .apellido{margin-top:.8rem}
+.hero-fecha{display:flex;align-items:center;gap:.8rem;margin-top:1rem;font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase}
+.hero-fecha::before,.hero-fecha::after{content:"";width:28px;height:1px;background:#e8c9a5}
+.hero .scroll-ind{margin-top:1.8rem;width:22px;height:38px}
+body.entrado .hero-txt>*:nth-child(6){animation-delay:1.6s}
+body.entrado .hero-txt>*:nth-child(7){animation-delay:1.9s}
+
+/* flores en las 4 esquinas del hero */
+.hero .flor{opacity:.5;color:#fff;width:min(36vw,220px)}
+
+/* arco: ventana con la foto de la quinceañera */
+.arco-wrap{position:relative;isolation:isolate;width:min(62vw,300px,calc(46svh*.75));aspect-ratio:3/4;margin:1.6rem auto 1.8rem}
+.arco{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;border:1px solid #e8c9a5;
+  background:linear-gradient(180deg,#fff4ef,#f7bfb0);box-shadow:0 30px 60px -20px rgba(90,46,42,.6);clip-path:inset(100% 0 0 0)}
+.arco::before{content:"XV";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:clamp(5rem,26vw,8rem);color:rgba(201,162,122,.45)}
+.arco img{position:relative;z-index:1}
+body.entrado .arco{animation:abre 2s var(--ease) .9s forwards}
+@keyframes abre{to{clip-path:inset(0)}}
+
+/* arcos concéntricos finos */
+.arco-wrap::before,.arco-wrap::after{content:"";position:absolute;border:1px solid #fff;border-bottom:0;border-radius:999px 999px 0 0;z-index:-1;opacity:0}
+.arco-wrap::before{inset:-11px -11px 0;border-color:rgba(255,255,255,.65)}
+.arco-wrap::after{inset:-24px -24px 0;border-color:rgba(255,255,255,.35)}
+body.entrado .arco-wrap::before{animation:surge 1.6s ease 1.6s forwards}
+body.entrado .arco-wrap::after{animation:surge 1.6s ease 2s forwards}
+@keyframes surge{to{opacity:1}}
+.halo{position:absolute;inset:-25% -45%;z-index:-2;background:radial-gradient(closest-side,rgba(255,255,255,.4),transparent)}
+
+/* PNG recortado opcional */
+.recorte{position:absolute;left:50%;bottom:0;translate:-50% 0;width:auto;height:112%;max-width:135%;object-fit:contain;z-index:3;
+  opacity:0;filter:drop-shadow(0 18px 24px rgba(90,46,42,.45))}
+body.entrado .recorte{animation:surge 1.4s ease 2.2s forwards}
+
+/* destellos que titilan */
+.destellos{position:absolute;inset:0;z-index:1;pointer-events:none}
+.destellos i{position:absolute;width:var(--t,8px);height:var(--t,8px);background:#fff;opacity:0;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:titila 4s ease-in-out infinite}
+@keyframes titila{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.hero .arco{clip-path:none}.arco-wrap::before,.arco-wrap::after,.recorte{opacity:1}.destellos i{opacity:.6}}
+
+/* ===== CONTADOR REDISEÑADO: pega esto AL FINAL de css/style.css ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cuenta{min-height:100svh;padding:5rem 1rem}
+.cuenta::after{background:linear-gradient(rgba(90,46,42,.32),rgba(90,46,42,.5))}
+.cuenta::before{content:"";position:absolute;inset:-25%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.28),transparent 45%);animation:deriva 18s ease-in-out infinite alternate}
+.cuenta .flor{color:#fff;z-index:2!important}
+.cuenta.en-vista .flor{opacity:.4}
+
+/* tarjeta de cristal */
+.cuenta .caja{position:relative;width:min(92vw,520px);padding:3rem 1.2rem 2.6rem;text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.07));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.45);box-shadow:0 30px 60px -20px rgba(60,20,15,.6)}
+.esq{position:absolute;width:16px;height:16px;border:1px solid #e8c9a5}
+.e1{top:9px;left:9px;border-right:0;border-bottom:0}
+.e2{top:9px;right:9px;border-left:0;border-bottom:0}
+.e3{bottom:9px;left:9px;border-right:0;border-top:0}
+.e4{bottom:9px;right:9px;border-left:0;border-top:0}
+.c-titulo{font-size:clamp(2.6rem,10vw,3.6rem);line-height:1.1;margin:.2rem 0 1.4rem;text-shadow:0 3px 18px rgba(90,46,42,.4)}
+
+/* fecha estilo invitación: sábado | 26 | diciembre */
+.c-fecha{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;max-width:420px;margin:0 auto}
+.c-fecha span{font-family:'Cinzel',serif;font-size:clamp(.7rem,3.2vw,.95rem);letter-spacing:.28em;text-transform:uppercase}
+.c-fecha span:first-child{text-align:right}
+.c-fecha span:last-child{text-align:left}
+.c-fecha b{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(3.4rem,15vw,5rem);line-height:1;padding:0 1rem;border-left:1px solid #e8c9a5;border-right:1px solid #e8c9a5}
+.c-sub{font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.3em;margin-top:.9rem;opacity:.9}
+
+/* anillos de progreso */
+.tiempo{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;margin:2.2rem 0 2rem}
+.un{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+.aro{position:relative;width:min(19vw,92px);aspect-ratio:1}
+.aro svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.aro circle{fill:none;stroke-width:2.2}
+.pista{stroke:rgba(255,255,255,.28)}
+.prog{stroke:#f3d9bd;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;
+  transition:stroke-dashoffset 1.2s ease;filter:drop-shadow(0 0 3px rgba(243,217,189,.75))}
+.aro.s .prog{transition-duration:1s;transition-timing-function:linear}
+.aro b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-weight:400;font-size:clamp(1.25rem,6vw,2rem)}
+.aro b.pop{animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.un small{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase}
+
+.btn-claro{display:inline-block;color:#fff;text-decoration:none;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:.85rem 1.6rem;border:1px solid rgba(255,255,255,.75);border-radius:40px;transition:background .3s,color .3s}
+.btn-claro:hover,.btn-claro:focus-visible{background:#fff;color:var(--coral)}
+
+.

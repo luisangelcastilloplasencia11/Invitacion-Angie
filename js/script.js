@@ -23,6 +23,18 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('fecha-txt').textContent = FECHA_EVENTO.toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'2-digit'}).replace(/\//g,' . ');
 $('btn-wsp').href = `https://docs.google.com/forms/d/e/1FAIpQLSfo4kXDSa1ZpSli-zpXXvqPy1USB5WiHKL_ThcjYeehlaetkg/viewform?usp=dialog`;
 
+/* ===== HERO REDISEÑADO: pega esto en js/script.js, justo debajo de la línea de $('btn-wsp').href ===== */
+$('hero-fecha').textContent = FECHA_EVENTO
+  .toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'})
+  .replace(/ de /g,' · ');
+
+const dest = $('destellos');
+for(let i=0;i<16;i++){
+  const s = document.createElement('i');
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--t:${6+Math.random()*9}px;animation-delay:${Math.random()*4}s;animation-duration:${3+Math.random()*3}s`;
+  dest.appendChild(s);
+}
+
 // Ornamentos florales (SVG reutilizable definido en index.html)
 document.querySelectorAll('.flor').forEach(f=>{
   f.innerHTML = '<svg viewBox="0 0 220 220" aria-hidden="true"><use href="#orn"/></svg>';
@@ -213,10 +225,35 @@ addEventListener('scroll',()=>{
 },{passive:true});
 
 // ---------- Cuenta regresiva ----------
-function tick(){
-  const t = Math.max(0, FECHA_EVENTO - new Date());
-  const d = Math.floor(t/864e5), h = Math.floor(t%864e5/36e5), m = Math.floor(t%36e5/6e4), s = Math.floor(t%6e4/1e3);
-  $('d').textContent = d; $('h').textContent = String(h).padStart(2,'0');
-  $('m').textContent = String(m).padStart(2,'0'); $('s').textContent = String(s).padStart(2,'0');
+/* ===== CONTADOR REDISEÑADO =====
+   En js/script.js BORRA el bloque "Cuenta regresiva" completo (function tick … hasta tick(); setInterval(tick,1000);)
+   y pega esto en su lugar. (Deja la línea de $('fecha-txt') de arriba tal como está.) */
+const f2 = n => String(n).padStart(2,'0');
+const F = FECHA_EVENTO, L = o => F.toLocaleDateString('es-PE',o);
+
+$('c-sem').textContent = L({weekday:'long'});
+$('c-dia').textContent = F.getDate();
+$('c-mes').textContent = L({month:'long'});
+$('c-ano').textContent = F.getFullYear();
+$('c-hora').textContent = `${F.getHours()%12||12}:${f2(F.getMinutes())} ${F.getHours()>=12?'PM':'AM'}`;
+
+const C = 289; let vista = false;
+function num(id,v){
+  const e = $(id);
+  if(e.textContent !== v){ e.textContent = v; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }
 }
+function aro(id,f){
+  const e = $(id), off = C*(1-(vista?f:0)), prev = +e.dataset.o || C;
+  e.style.transition = (vista && off>prev) ? 'none' : '';   // al reiniciar el anillo no gira hacia atrás
+  e.dataset.o = off; e.style.strokeDashoffset = off;
+}
+function tick(){
+  const t = Math.max(0, F - new Date());
+  const d = Math.floor(t/864e5), h = Math.floor(t%864e5/36e5), m = Math.floor(t%36e5/6e4), s = Math.floor(t%6e4/1e3);
+  num('d',String(d)); num('h',f2(h)); num('m',f2(m)); num('s',f2(s));
+  aro('r-d',Math.min(d/30,1)); aro('r-h',h/24); aro('r-m',m/60); aro('r-s',s/60);
+}
+// los anillos se dibujan cuando la tarjeta aparece en pantalla
+new IntersectionObserver(([e],o)=>{ if(e.isIntersecting){ vista = true; tick(); o.disconnect(); } },{threshold:.4})
+  .observe(document.querySelector('.cuenta .caja'));
 tick(); setInterval(tick,1000);
