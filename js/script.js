@@ -1,5 +1,5 @@
 /* ====== CONFIGURA AQUÍ ====== */
-const FECHA_EVENTO = new Date('2026-12-26T19:00:00'); // año-mes-díaTHH:MM:SS
+const FECHA_EVENTO = new Date('2026-12-26T19:30:00'); // año-mes-díaTHH:MM:SS
 
 
 // Fotos de "Mi historia": de pequeña a hoy (puedes poner 6 o 9, o las que quieras).
